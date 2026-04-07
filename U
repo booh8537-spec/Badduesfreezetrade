@@ -1,0 +1,40 @@
+-- Draggable Script Hub UI Example
+
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui")
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Parent = gui
+frame.Size = UDim2.new(0,300,0,200)
+frame.Position = UDim2.new(0.5,-150,0.5,-100)
+frame.BackgroundColor3 = Color3.fromRGB(30,30,30)
+frame.Active = true
+frame.Draggable = true
+
+local title = Instance.new("TextLabel")
+title.Parent = frame
+title.Size = UDim2.new(1,0,0,40)
+title.Text = "Script Hub"
+title.BackgroundColor3 = Color3.fromRGB(45,45,45)
+title.TextColor3 = Color3.new(1,1,1)
+
+local button1 = Instance.new("TextButton")
+button1.Parent = frame
+button1.Size = UDim2.new(0.9,0,0,40)
+button1.Position = UDim2.new(0.05,0,0.35,0)
+button1.Text = "Feature Button 1"
+
+local button2 = Instance.new("TextButton")
+button2.Parent = frame
+button2.Size = UDim2.new(0.9,0,0,40)
+button2.Position = UDim2.new(0.05,0,0.65,0)
+button2.Text = "Feature Button 2"
+
+button1.MouseButton1Click:Connect(function()
+    print("Feature 1 activated")
+end)
+
+button2.MouseButton1Click:Connect(function()
+    print("Feature 2 activated")
+end)
